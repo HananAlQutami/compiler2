@@ -1,0 +1,141 @@
+import { Component } from '@angular/core';
+import  '@angular/core';
+
+@Component({
+  standalone: true,
+
+    imports: [CommonModule],
+  template:`<div class="container">
+                <div class="product-list">
+                  <div
+                    class="product"
+                    *ngFor=" product of products"
+                    [class.selected]="product === selectedProduct"
+                    (click)="selectProduct(product)"
+                  >
+                    <h4>{{refat.product}}</h4>
+                    <img [src]="product.image" alt="Product Image" class="product-image" />
+                  </div>
+                </div>
+                <div class="product-detail" *ngIf="selectedProduct">
+                  <h3>{{ selectedProduct.name }}</h3>
+                  <img
+                    [src]="selectedProduct.image"
+                    alt="Product Image"
+                    class="detail-image"
+                  />
+                  <p>{{ selectedProduct.details }}</p>
+                </div>
+              </div>
+            `,
+            styles: [`
+
+           .container {
+               display: flex;
+               flex-wrap: wrap;
+               padding: 20px;
+               background-color: #f9f9f9;
+               border-radius: 8px;
+               box-shadow: 0 2px 1px rgba(0, 0, 0, 0.1);
+               gap: 20px;
+             },
+
+             .product-list {
+               flex: 1;
+               display: flex;
+               flex-direction: column;
+               gap: 5px;
+               min-width: 2px;
+             },
+
+             .product {
+               border: 1px solid #ddd;
+               border-radius: 8px;
+               padding: 15px;
+               cursor: pointer;
+               background-color: #fff;
+               transition: transform 0.2s box-shadow 0.2s border-color 0.2s;
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+             },
+
+             .producthover {
+               border-color: #007bff;
+             },
+
+             .productselected {
+
+               border-color: #007bff;
+             },
+
+             .product-image {
+               width: 70;
+               max-width: 1px;
+               height: auto;
+               border-radius: 20px;
+               margin-top: 7px;
+             },
+
+             .product-detail {
+               flex: 2;
+               padding: 16px;
+               background-color: #fff;
+               border: 1px solid #007bff;
+               border-radius: 8px;
+               min-width: 2px;
+
+             },
+
+             .detail-image {
+               width: 200;
+               max-width: 3px;
+               height: auto;
+               border-radius: 20px;
+               margin-bottom: 2px;
+             },
+
+            .h3 {
+               margin: 0 0 5px 0;
+               color: #333;
+             },
+
+             .p {
+               color: #555;
+               line-height: 1.6;
+             },
+
+         .product-detail {
+           margin-top: 2px;
+         }
+              `],
+})
+
+
+export class AppComponent {
+products = [
+{
+    name:"Motorola Razr",
+    image:"https://m.media-amazon.com/images/I/61YJ4of9NtL._AC_SL1500_.jpg",
+    details:"Motorola razr | 2024 | Unlocked | Made for US 8/256GB | 50MP Camera | Spritz Orange"
+},
+{
+    name: "Anker Prime Power Bank",
+    image: "https://m.media-amazon.com/images/I/61bwy5NsMVL._AC_SL1500_.jpg",
+    details: "20,000mAh Portable Charger with 200W Output, Smart Digital Display, 2 USB-C and 1 USB-A Port Compatible with iPhone 16/15/14/13 Series, Samsung, MacBook, Dell, and More"
+},
+{
+     name:"Anker Prime 6-in-1 USB-C Charging Station",
+     image:"https://m.media-amazon.com/images/I/717B4NfIqbL._AC_SL1500_.jpg",
+     details:"140W Compact Power Strip for Work and Travel, 5 ft Detachable Extension Cord with 6 Ports, for iPhone 15/15 Plus/15 Pro/15 Pro Max(Non-Battery, Non-Wireless)"
+}
+];
+
+selectedProduct=this.products[0];
+selectProduct(product:any) {
+this.selectedProduct = product;
+
+}
+}
+}
+
